@@ -1,13 +1,14 @@
+
 function onSuccess() {
-    console.log("Prime number .");
+    console.log("Prime number.");
 }
 
 function onError() {
-    console.log("error , number is not prime.");
+    console.log("Error, number is not prime.");
 }
 
 function onFinish() {
-    console.log("ProcessCompleted");
+    console.log("Process Completed");
 }
 
 function CheckPrime(num) {
@@ -24,9 +25,32 @@ function CheckPrime(num) {
     return true;
 }
 
-function main(input, cb1, cb2, cb3) {
+function main(input, callback1, callback2, callback3) {
 
     let count = 0;
-    
 
+    const id = setInterval(() => {
+
+        count++;
+
+        console.log("Checking number: " + input);
+        console.log("Attempt: " + count);
+
+        if (CheckPrime(input)) {
+            callback1();
+        } else {
+            callback2();
+        }
+
+        if (count === 15) {
+            clearInterval(id);
+
+            setTimeout(() => {
+                callback3();
+            }, 7000);
+        }
+
+    }, 10000);
 }
+
+main(13, onSuccess, onError, onFinish);
