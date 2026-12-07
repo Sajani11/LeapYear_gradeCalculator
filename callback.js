@@ -1,4 +1,3 @@
-
 function onSuccess() {
     console.log("Prime number.");
 }
@@ -11,36 +10,32 @@ function onFinish() {
     console.log("Process Completed");
 }
 
-function CheckPrime(num) {
+function CheckPrime(num, successCallback, errorCallback) {
     if (num <= 1) {
-        return false;
+        errorCallback();
+        return;
     }
 
     for (let i = 2; i <= Math.sqrt(num); i++) {
         if (num % i === 0) {
-            return false;
+            errorCallback();
+            return;
         }
     }
 
-    return true;
+    successCallback();
 }
 
 function main(input, callback1, callback2, callback3) {
-
     let count = 0;
 
     const id = setInterval(() => {
-
         count++;
 
         console.log("Checking number: " + input);
         console.log("Attempt: " + count);
 
-        if (CheckPrime(input)) {
-            callback1();
-        } else {
-            callback2();
-        }
+        CheckPrime(input, callback1, callback2);
 
         if (count === 15) {
             clearInterval(id);
@@ -49,7 +44,6 @@ function main(input, callback1, callback2, callback3) {
                 callback3();
             }, 7000);
         }
-
     }, 10000);
 }
 
